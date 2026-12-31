@@ -20,6 +20,7 @@ import {
 import ManagerDashboard from "./pages/ManagerDashboard";
 import AllTickets from "./pages/AllTickets";
 import SubmitTicket from "./pages/SubmitTicket";
+import MyTickets from "./pages/MyTickets";
 
 import "./App.css";
 
@@ -202,6 +203,8 @@ function App() {
             <AllTickets />
           ) : role === "Customer" && activePage === "Submit Ticket" ? (
             <SubmitTicket />
+          ) : role === "Customer" && activePage === "My Tickets" ? (
+            <MyTickets />
           ) : (
             <div className="placeholder-panel">
               <h3>{activePage}</h3>

@@ -132,6 +132,7 @@ def create_ticket(ticket: TicketCreate):
 def list_tickets(
     status: str | None = None,
     queue: str | None = None,
+    customer_email: str | None = None,
     limit: int = Query(default=50, ge=1, le=200),
 ):
     query = "SELECT * FROM tickets WHERE 1=1"
@@ -144,6 +145,10 @@ def list_tickets(
     if queue:
         query += " AND assigned_queue = ?"
         params.append(queue)
+
+    if customer_email:
+        query += " AND LOWER(customer_email) = LOWER(?)"
+        params.append(customer_email.strip())
 
     query += " ORDER BY id DESC LIMIT ?"
     params.append(limit)

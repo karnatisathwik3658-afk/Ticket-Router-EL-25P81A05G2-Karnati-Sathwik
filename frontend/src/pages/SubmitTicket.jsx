@@ -6,7 +6,7 @@ import { createTicket } from "../services/api";
 export default function SubmitTicket() {
   const [form, setForm] = useState({
     customer_name: "",
-    customer_email: "",
+    customer_email: localStorage.getItem("ticketrouter_customer_email") || "",
     subject: "",
     description: "",
     priority: "Medium",
@@ -28,6 +28,10 @@ export default function SubmitTicket() {
 
     try {
       const ticket = await createTicket(form);
+      localStorage.setItem(
+        "ticketrouter_customer_email",
+        form.customer_email.trim().toLowerCase()
+      );
       setResult(ticket);
       setForm({
         customer_name: "",
